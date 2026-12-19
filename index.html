@@ -256,6 +256,15 @@ th{background:rgba(3,8,20,.7)}td{color:#b7c9e8}tr:last-child td{border:0}
 .vids figcaption{font-size:.8rem;color:var(--mut);padding:.6rem .3rem .1rem}
 @media(max-width:900px){.cs{grid-template-columns:1fr}.cs-l{position:static}}
 
+
+.vf{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#10285a,#050d26);cursor:pointer;border:1px solid var(--line)}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center;padding:1rem;transition:background .3s}
+.vf:hover .vfi{background:rgba(59,130,246,.12)}
+.vp{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;padding-left:5px;font-size:1.5rem;background:linear-gradient(135deg,#4f8cff,#2354d8);box-shadow:0 10px 34px rgba(59,130,246,.55);transition:transform .35s var(--ease)}
+.vf:hover .vp{transform:scale(1.1)}
+.vt{font-size:.8rem;color:var(--mut)}
+
 /* resume */
 .rs{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.5rem}
 .rc{border:1px solid var(--line);border-radius:26px;padding:2rem;background:var(--card);backdrop-filter:blur(12px);transition:border-color .4s,transform .4s var(--ease)}
@@ -393,8 +402,8 @@ footer .f2{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;co
     </div>
   </div>
   <div class="vids">
-    <figure class="rv"><video controls playsinline preload="metadata"><source src="tractorwin.mp4" type="video/mp4"></video><figcaption>Fig. 02 &mdash; VEX Tractor Tug of War finals: pulling the opposing robot past the blue tape line under full ballast load.</figcaption></figure>
-    <figure class="rv" style="--d:.1s"><video controls playsinline preload="metadata"><source src="tractor.mp4" type="video/mp4"></video><figcaption>Fig. 03 &mdash; Bench test of the dual-motor 25:1 compound gear train and limit switch inside the parallel steel C-channels.</figcaption></figure>
+    <figure class="rv"><div class="vf" data-drive="1s5lhLJeQQ6qkgIkYfijl5e7GHo5Szio9" role="button" tabindex="0" aria-label="Play video: Fig. 02 &mdash; VEX Tractor Tug of War f"><div class="vfi"><span class="vp">&#9654;</span><span class="vt">Click to play &middot; streams from Google Drive (124 MB)</span></div></div><figcaption>Fig. 02 &mdash; VEX Tractor Tug of War finals: pulling the opposing robot past the blue tape line under full ballast load.</figcaption></figure>
+    <figure class="rv" style="--d:.1s"><div class="vf" data-drive="17g5nYOZnGxzi3US7W3hKg9EqEz2p0Pkc" role="button" tabindex="0" aria-label="Play video: Fig. 03 &mdash; Bench test of the dual-m"><div class="vfi"><span class="vp">&#9654;</span><span class="vt">Click to play &middot; streams from Google Drive (113 MB)</span></div></div><figcaption>Fig. 03 &mdash; Bench test of the dual-motor 25:1 compound gear train and limit switch inside the parallel steel C-channels.</figcaption></figure>
   </div>
   <div class="row rv" style="margin-top:1.6rem"><a href="vex-tractor-pull.pdf" target="_blank" class="btn g mag">Open full project report (PDF)</a></div>
 </section>
@@ -480,7 +489,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const P=[
 {m:'models/turbo-v8.step',t:'FTC 14259 Turbo V8 Robotics',ct:1,imgs:[['port.png','FTC 14259 Turbo V8 hardware poster covering intake iterations, deposit, and slide extensions','Fig. 04 — FTC 14259 Turbo V8 hardware poster: intake iterations, deposit, and extensions.'],['port1.png','FTC 14259 Turbo V8 hardware poster covering the intake, shooter, turret, hood, and latch','Fig. 04 — FTC 14259 Turbo V8 hardware poster: shooter, turret, hood, and latch.']],
  d:'Community robotics team in Pleasanton, CA (17 students). Our hardware features a dual-dropdown intake, rack-and-pinion adjustable hood, cross-roller bearing turret, and Kalman filter localization that reduced positional error from ±15 in to ±1 in. We also completed 2,000+ volunteer hours across 11 countries.',
- s:['Onshape CAD','Rapid Prototyping','STEM Outreach'],l:['ftc-turbo-v8-portfolio.pdf','View Engineering Portfolio (PDF)']},
+ s:['Onshape CAD','Rapid Prototyping','STEM Outreach'],l:['https://drive.google.com/file/d/1_eS2ishsPAW65RpldiPIs9mCP6OTy5mE/view?usp=sharing','View Engineering Portfolio (PDF)']},
 {m:'models/clorox-challenge.step',t:'Clorox Adjustable Beaker Holder',imgs:[['clorox-holder.jpg','Assembled Clorox beaker holder tray with nested guide rings','Fig. 05 — Segmented 3D-printed tray with nested guide rings for three vessel sizes.']],
  d:'Designed for high-speed off-center mixing across small (16 cm), medium (22 cm), and large (30 cm) vessels. Using a weighted decision matrix, nested spring rings scored highest (122/160) by allowing each bucket to automatically select its guide ring with ~10 mm of planned travel.',
  s:['Decision Matrix','Friction Torque','3D Printing'],l:['Adjustable_Beaker_Holder_Clorox.pptx.pdf','View Challenge Slides (PDF)']},
@@ -508,6 +517,11 @@ const P=[
 ];
 const pad2=n=>String(n).padStart(2,'0');
 $('#track').innerHTML=P.map((p,i)=>`<button class="pc" data-open="${i}" aria-label="Open ${esc(p.t)}"><div class="im"><span class="no">${pad2(i+1)}</span><img class="${p.ct?'ct':''}" src="${p.imgs[0][0]}" alt="${esc(p.imgs[0][1])}" ${i>2?'loading="lazy"':''}></div><div class="ct2"><h3>${esc(p.t)}</h3><div class="pl">${(p.badge?[p.badge]:[]).concat(p.s.slice(0,3)).map((x,k)=>`<span class="pill ${k||!p.badge?'q':''}">${esc(x)}</span>`).join('')}</div></div></button>`).join('');
+
+
+/* Drive video facades */
+$$('.vf').forEach(el=>{const go=()=>{if(el.querySelector('iframe'))return;el.innerHTML='<iframe src="https://drive.google.com/file/d/'+el.dataset.drive+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Tractor video"></iframe>';};
+  el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 
 /* marquee */
 const words=['Onshape CAD','Autodesk Fusion','3D Printing','AVBotz','VEX Robotics','FTC 14259','Compound Gear Trains','CoreXY Motion','Precision Tolerancing','Decision Matrices'];
