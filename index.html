@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Bhanushali | Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Meet Bhanushali: CAD, 3D printing, FTC robotics, and AVBotz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b82f6'/><text x='50%' y='56%' font-size='46' font-family='Impact,sans-serif' fill='white' text-anchor='middle' dominant-baseline='middle'>MB</text></svg>">
+<style>
+:root{
+  --bg:#030814; --bg2:#06112a; --ink:#eaf3ff; --mut:#8aa0c4; --line:rgba(140,185,255,.16);
+  --blue:#3b82f6; --ice:#9cc9ff; --cyan:#5ee7ff; --card:rgba(10,22,52,.62);
+  --disp:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(1.25rem,5vw,4.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.loading,body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+
+/* backdrop */
+#dust{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.glow{position:fixed;z-index:-2;border-radius:50%;filter:blur(120px);pointer-events:none;opacity:.5}
+.glow.a{width:620px;height:620px;right:-180px;top:-160px;background:radial-gradient(circle,rgba(59,130,246,.55),transparent 70%)}
+.glow.b{width:560px;height:560px;left:-200px;bottom:6%;background:radial-gradient(circle,rgba(94,231,255,.32),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:120;box-shadow:0 0 14px rgba(59,130,246,.8)}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:500;background:#02060f;display:grid;place-items:center;transition:transform 1.1s var(--ease) .15s}
+body.ready #loader{transform:translateY(-101%)}
+#loader .in{text-align:center}
+#loader .big{font-family:var(--disp);font-size:clamp(5rem,22vw,16rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(156,201,255,.55);letter-spacing:.02em}
+#loader .row{display:flex;justify-content:space-between;gap:2rem;color:var(--mut);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-top:1rem}
+#loader .fill{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:400;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--cyan);mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s;display:grid;place-items:center;font:700 .62rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#001}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.cur.sm{width:36px;height:36px;margin:-18px 0 0 -18px}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem var(--pad);transition:transform .5s var(--ease),background .3s}
+.nav.hide{transform:translateY(-110%)}
+.nav.solid{background:rgba(3,8,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:1.6rem;letter-spacing:.04em;display:flex;align-items:center;gap:.5rem}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pd 2.2s infinite}
+@keyframes pd{50%{transform:scale(1.5);opacity:.6}}
+.links{display:flex;gap:.25rem;padding:.3rem;border-radius:999px;border:1px solid var(--line);background:rgba(8,18,44,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.links a{padding:.45rem 1rem;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--mut);transition:.25s}
+.links a:hover{color:#fff}
+.links a.on{background:var(--blue);color:#fff}
+@media(max-width:760px){.links{display:none}.logo span{display:none}}
+.navcta{font-size:.8rem;font-weight:600;padding:.6rem 1.1rem;border-radius:999px;background:#fff;color:#031030;transition:.3s var(--ease)}
+.navcta:hover{background:var(--cyan)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:600;font-size:.92rem;transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s;will-change:transform}
+.btn.p{background:linear-gradient(135deg,#4f8cff,#2354d8);color:#fff;box-shadow:0 12px 36px rgba(59,130,246,.4)}
+.btn.p:hover{box-shadow:0 16px 46px rgba(59,130,246,.65)}
+.btn.g{border:1px solid rgba(190,215,255,.35);background:rgba(8,18,44,.4);backdrop-filter:blur(10px)}
+.btn.g:hover{background:#fff;color:#031030}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* generic reveal */
+.rv{opacity:0;transform:translateY(46px);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+.mk{display:block;overflow:hidden;padding-bottom:.06em}
+.mk>span{display:block;transform:translateY(112%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.in .mk>span,.mk.in>span{transform:none}
+.tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);margin-bottom:1rem}
+.tag::before{content:"";width:28px;height:1px;background:var(--cyan)}
+.pill{display:inline-block;padding:.3rem .8rem;font-size:.76rem;font-weight:600;border-radius:999px;border:1px solid rgba(156,201,255,.3);background:rgba(59,130,246,.1);color:var(--ice);white-space:nowrap}
+.pill.q{border-color:var(--line);background:rgba(3,8,20,.5);color:#c5d6f2;font-weight:500}
+.wd{opacity:.2;transition:opacity .35s}.wd.on{opacity:1}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:7.5rem var(--pad) 3rem;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(130,180,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(130,180,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 15%,transparent 75%)}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.eyebrow b{padding:.25rem .7rem;border-radius:999px;background:linear-gradient(135deg,var(--blue),#2354d8);color:#fff;letter-spacing:.1em;font-size:.72rem}
+.hero h1{margin:1.2rem 0 2rem;font-size:clamp(4.5rem,18.5vw,19rem);position:relative}
+.hero h1 .ln{display:block;overflow:hidden;padding:.02em 0}
+.hero h1 .ln>span{display:block;transform:translateY(112%);transition:transform 1.3s var(--ease)}
+body.ready .hero h1 .ln>span{transform:translateX(var(--sx,0))}
+body.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.18s}
+body.settled .hero h1 .ln>span{transition:transform .35s linear;transition-delay:0s}
+.hero h1 .l1{background:linear-gradient(180deg,#fff 20%,#8fbaff 110%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 .l2{color:transparent;-webkit-text-stroke:2px #9cc9ff;text-align:right}
+.portal{position:absolute;right:var(--pad);top:7.2rem;width:clamp(230px,30vw,470px);border-radius:26px;padding:.6rem;background:linear-gradient(#08102a,#08102a) padding-box,conic-gradient(from var(--ang,0deg),rgba(59,130,246,.15),rgba(59,130,246,.15) 55%,#4f8cff 78%,#5ee7ff 90%,rgba(59,130,246,.15)) border-box;border:1px solid transparent;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(59,130,246,.25);animation:spin 7s linear infinite;transform:scale(calc(1 + var(--hp,0)*.18)) translateY(calc(var(--hp,0)*-30px));opacity:0;transition:opacity 1.2s var(--ease) .7s}
+body.ready .portal{opacity:1}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+.portal video{width:100%;border-radius:18px;background:#02040a;aspect-ratio:16/10;object-fit:cover}
+.portal figcaption{font-size:.72rem;color:var(--mut);padding:.55rem .4rem .1rem}
+.hfoot{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;border-top:1px solid var(--line);padding-top:1.6rem}
+.hfoot p{color:#cfe0fa;max-width:58ch;font-size:1.12rem;line-height:1.65}
+.hfoot .row{justify-content:flex-end}
+.cue{position:absolute;left:var(--pad);top:7.4rem;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:.8rem}
+.cue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--cyan),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.eyebrow{max-width:none}.portal{position:relative;right:auto;top:auto;width:100%;margin-top:1rem;order:3}.hfoot{grid-template-columns:1fr}.hfoot .row{justify-content:flex-start}.cue{display:none}.hero h1 .l2{text-align:left}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0;background:rgba(6,17,42,.5)}
+.marq .tk{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq:hover .tk{animation-play-state:paused}
+.marq span{font-family:var(--disp);font-size:clamp(1.6rem,3.5vw,2.8rem);text-transform:uppercase;padding:0 1.6rem;display:flex;align-items:center;gap:3.2rem;white-space:nowrap}
+.marq span::after{content:"\2726";color:var(--cyan);font-size:1rem}
+.marq span.o{color:transparent;-webkit-text-stroke:1px var(--ice)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* manifesto */
+.mani{padding:9rem var(--pad) 6rem;max-width:1500px;margin:0 auto}
+.mani p{font-family:var(--disp);text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,4.4rem);line-height:1.02}
+.mani p em{font-style:normal;color:var(--cyan)}
+.mani .sub{font-family:var(--body);text-transform:none;font-size:1.05rem;line-height:1.7;color:#b7c9e8;max-width:62ch;margin-top:2.5rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:0 var(--pad)}
+.stat{padding:2.4rem 1.4rem;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .4s}
+.stat:last-child{border-right:0}
+.stat:hover{background:rgba(59,130,246,.08)}
+.stat .n{font-family:var(--disp);font-size:clamp(3rem,6.5vw,6rem);line-height:1;background:linear-gradient(180deg,#fff,#7fb0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .t{color:var(--mut);font-size:.88rem;margin-top:.4rem}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* AVBotz */
+.avb{margin:7rem var(--pad) 0;border-radius:34px;padding:clamp(2rem,5vw,4.5rem);position:relative;overflow:hidden;background:radial-gradient(900px 400px at 85% 0%,rgba(59,130,246,.55),transparent 65%),linear-gradient(135deg,#0a1d4a,#050d26);border:1px solid rgba(156,201,255,.25)}
+.avb h2{font-size:clamp(3rem,10vw,9rem);margin:.4rem 0 1.2rem}
+.avb h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--cyan)}
+.avb p{max-width:60ch;color:#c9daf5;font-size:1.05rem}
+.avb::after{content:"";position:absolute;right:-8%;top:-30%;width:520px;height:520px;border-radius:50%;border:1px dashed rgba(156,201,255,.25);animation:rot 40s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* horizontal projects */
+.hs{position:relative;margin-top:8rem}
+.hs-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1.8rem}
+.hs-head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding-top:4.5rem}
+.hs-head h2{font-size:clamp(3rem,min(9vw,14vh),8.5rem)}
+.hs-head h2 .o{color:transparent;-webkit-text-stroke:2px var(--ice)}
+.hs-head p{color:var(--mut);max-width:42ch;font-size:.98rem}
+.hs-track{display:flex;gap:1.6rem;padding:0 var(--pad);width:max-content;will-change:transform}
+.pc{position:relative;flex:0 0 auto;width:clamp(280px,29vw,430px);height:min(56vh,520px);border-radius:26px;overflow:hidden;text-align:left;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:border-color .4s,box-shadow .4s,transform .5s var(--ease)}
+.pc:hover{border-color:rgba(94,231,255,.6);box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 40px rgba(59,130,246,.25);transform:translateY(-8px)}
+.pc .im{position:relative;flex:1;min-height:0;overflow:hidden;background:#050c20}
+.pc .im img{position:absolute;inset:-8% -12%;width:124%;height:116%;object-fit:cover;will-change:transform;transition:scale .8s var(--ease)}
+.pc .im img.ct{object-fit:contain;inset:0;width:100%;height:100%;padding:.5rem}
+.pc:hover .im img{scale:1.06}
+.pc .no{position:absolute;left:1rem;top:.8rem;font-family:var(--disp);font-size:2.6rem;color:rgba(255,255,255,.9);z-index:2;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.pc .ct2{padding:1.1rem 1.3rem 1.3rem;background:linear-gradient(180deg,rgba(6,14,36,.4),rgba(6,14,36,.95))}
+.pc h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.55rem;line-height:1.02;letter-spacing:.01em;margin-bottom:.6rem}
+.pc .pl{display:flex;gap:.35rem;flex-wrap:wrap}
+.hs-bar{margin:0 var(--pad);height:2px;background:var(--line);position:relative}
+.hs-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left}
+.hint{color:var(--mut);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:800px){
+  .hs{margin-top:5rem}.hs-pin{position:static;height:auto;padding-bottom:1rem}
+  .hs-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+  .pc{scroll-snap-align:center;width:78vw;height:62vh}.hs-bar{display:none}
+}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:250;display:grid;place-items:center;padding:1.2rem;pointer-events:none;visibility:hidden}
+.modal.open{pointer-events:auto;visibility:visible}
+.modal .bk{position:absolute;inset:0;background:rgba(2,6,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .5s}
+.modal.open .bk{opacity:1}
+.sheet{position:relative;width:min(1180px,100%);max-height:92vh;overflow:auto;border-radius:30px;display:grid;grid-template-columns:1.25fr 1fr;background:linear-gradient(160deg,#0b1d48,#050d26);border:1px solid rgba(156,201,255,.28);box-shadow:0 40px 120px rgba(0,0,0,.7);clip-path:inset(12% 12% 12% 12% round 30px);opacity:0;transform:translateY(50px) scale(.94);transition:clip-path .8s var(--ease),opacity .5s,transform .8s var(--ease)}
+.modal.open .sheet{clip-path:inset(0 round 30px);opacity:1;transform:none}
+.m-stage{position:relative;background:#030a1c;min-height:340px;display:flex;flex-direction:column}
+.m-img{position:relative;flex:1;min-height:300px}
+.m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:1rem;opacity:0;transition:opacity .5s}
+.m-img img.on{opacity:1}
+.m-nav{position:absolute;top:50%;translate:0 -50%;width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(6,14,36,.75);border:1px solid var(--line);font-size:1.5rem;line-height:1;z-index:3;transition:.25s}
+.m-nav:hover{background:var(--blue)}
+.m-nav.pv{left:.8rem}.m-nav.nx{right:.8rem}
+.m-th{display:flex;gap:.5rem;padding:.7rem;overflow-x:auto;border-top:1px solid var(--line)}
+.m-th button{flex:0 0 74px;height:54px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.55;transition:.25s}
+.m-th button.on{border-color:var(--cyan);opacity:1}
+.m-th img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.m-cap{padding:.2rem 1.1rem .9rem;font-size:.78rem;color:var(--mut)}
+.m-body{padding:clamp(1.5rem,3vw,2.6rem);display:flex;flex-direction:column;gap:1rem}
+.m-body .no{font-family:var(--disp);color:var(--cyan);font-size:1rem;letter-spacing:.2em}
+.m-body h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,4vw,3.4rem);line-height:.96}
+.m-body p{color:#bccdea;font-size:.97rem}
+.m-body .pl{display:flex;gap:.4rem;flex-wrap:wrap}
+.m-x{position:absolute;right:1rem;top:1rem;z-index:5;width:2.8rem;height:2.8rem;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:1.4rem;transition:.3s}
+.m-x:hover{background:#fff;color:#031030;rotate:90deg}
+@media(max-width:820px){.sheet{grid-template-columns:1fr}.m-img{min-height:240px}}
+
+
+.m-mode{position:absolute;left:.8rem;top:.8rem;z-index:6;display:flex;gap:.2rem;padding:.25rem;border-radius:999px;background:rgba(6,14,36,.8);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.m-mode[hidden]{display:none}
+.m-mode button{padding:.4rem .9rem;border-radius:999px;font-size:.78rem;font-weight:600;color:var(--mut);transition:.25s}
+.m-mode button.on{background:var(--blue);color:#fff}
+.m-3d{position:absolute;inset:0;z-index:4;display:none;background:radial-gradient(ellipse at 50% 40%,#10285a 0%,#050d26 75%);touch-action:none}
+.m-3d.on{display:block}
+.m-3d canvas{width:100%;height:100%;display:block;outline:none;cursor:grab}
+.m-3d canvas:active{cursor:grabbing}
+.m-3d .st3{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#b7c9e8;font-size:.92rem;padding:2rem;pointer-events:none}
+.m-3d .st3 i{display:block;width:38px;height:38px;margin:0 auto 1rem;border-radius:50%;border:3px solid rgba(156,201,255,.2);border-top-color:var(--cyan);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.m-3d .tools{position:absolute;right:.8rem;bottom:.8rem;display:flex;gap:.4rem}
+.m-3d .tools button{padding:.45rem .9rem;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(6,14,36,.8);border:1px solid var(--line)}
+.m-3d .tools button:hover{background:var(--blue)}
+.is3d .m-nav,.is3d .m-th{display:none}
+
+/* case study */
+.sec{padding:8rem var(--pad) 2rem;max-width:1500px;margin:0 auto}
+.sec h2{font-size:clamp(3.4rem,9vw,8.5rem);margin-bottom:1.2rem}
+.sec h2 .o{color:transparent;-webkit-text-stroke:2px var(--ice)}
+.lead{color:#b7c9e8;font-size:1.08rem;max-width:62ch}
+.cs{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;margin-top:3rem;align-items:start}
+.cs-l{position:sticky;top:6.5rem;display:flex;flex-direction:column;gap:1.4rem}
+.gear{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:1rem}
+.gear svg{width:100%;display:block}
+.gear .gp{fill:#0b1738;stroke:#6ea2ff;stroke-width:1.2;stroke-linejoin:round}
+.gear .gp.alt{stroke:#5ee7ff}
+.gear .hub{fill:#030816;stroke:#6ea2ff}.gear .mk2{stroke:#9cc9ff;stroke-width:1.4;stroke-linecap:round}
+.gear text{font:700 11px Inter,sans-serif;fill:#9cc9ff;text-anchor:middle}
+.gear .gc{font:400 30px Anton,Impact,sans-serif;fill:#fff;letter-spacing:.04em}
+.gear small{display:block;color:var(--mut);font-size:.8rem;padding:.4rem .4rem 0}
+.steps{display:flex;flex-direction:column;gap:1.2rem}
+.st{border:1px solid var(--line);border-radius:22px;padding:1.6rem;background:var(--card);backdrop-filter:blur(12px);transition:border-color .4s,transform .4s var(--ease)}
+.st:hover{border-color:rgba(94,231,255,.5);transform:translateX(6px)}
+.st .k{font-family:var(--disp);font-size:2.2rem;color:var(--cyan);line-height:1}
+.st h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);margin:.2rem 0 .6rem}
+.st p,.st li{color:#b7c9e8;font-size:.95rem}
+.st ul{padding-left:1.1rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;margin-top:1.4rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+th{background:rgba(3,8,20,.7)}td{color:#b7c9e8}tr:last-child td{border:0}
+.bars{border:1px solid var(--line);border-radius:22px;padding:1.6rem;background:var(--card);margin-top:1.2rem}
+.bars h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.5rem;margin-bottom:1rem}
+.bar{margin-bottom:1rem}
+.bl{display:flex;justify-content:space-between;color:var(--mut);font-size:.88rem;margin-bottom:.35rem}
+.bl b{color:#fff}
+.bt{height:12px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden}
+.bt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2354d8,#4f8cff);transition:width 1.5s var(--ease) var(--d)}
+.bar.top .bt i{background:linear-gradient(90deg,#4f8cff,#5ee7ff);box-shadow:0 0 16px rgba(94,231,255,.6)}
+.bars.in .bt i{width:var(--w)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:1.2rem}
+.vids figure{border:1px solid var(--line);border-radius:20px;padding:.7rem;background:var(--card)}
+.vids video{width:100%;border-radius:14px;background:#02040a}
+.vids figcaption{font-size:.8rem;color:var(--mut);padding:.6rem .3rem .1rem}
+@media(max-width:900px){.cs{grid-template-columns:1fr}.cs-l{position:static}}
+
+/* resume */
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.5rem}
+.rc{border:1px solid var(--line);border-radius:26px;padding:2rem;background:var(--card);backdrop-filter:blur(12px);transition:border-color .4s,transform .4s var(--ease)}
+.rc:hover{border-color:rgba(94,231,255,.5);transform:translateY(-5px)}
+.rc h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.7rem;margin:0 0 .6rem}
+.rc h3+ul+h3{margin-top:1.6rem}
+.rc ul{list-style:none}
+.rc li{padding:.7rem 0;border-bottom:1px solid var(--line);color:#b7c9e8;font-size:.94rem}
+.rc li:last-child{border:0}.rc strong{color:#fff}
+.rc .nw{display:inline-block;margin-left:.4rem;padding:.12rem .55rem;border-radius:99px;background:linear-gradient(135deg,var(--blue),#2354d8);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+@media(max-width:820px){.rs{grid-template-columns:1fr}}
+
+/* plotter */
+.plot{margin-top:2.5rem;border:1px solid var(--line);border-radius:26px;padding:1.2rem;background:var(--card)}
+.plot svg{width:100%;display:block}
+.plot figcaption{font-size:.82rem;color:var(--mut);padding:.6rem .4rem 0}
+.plot .dr{fill:none;stroke:#6ea2ff;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease)}
+.plot.in .dr{stroke-dashoffset:0}
+.plot .mt{fill:#0b1738;stroke:#6ea2ff;stroke-width:1.4}
+.plot .hub{fill:#030816;stroke:#6ea2ff}
+.plot .belt{fill:none;stroke:#5ee7ff;stroke-width:1.5;stroke-dasharray:6 6;opacity:0;transition:opacity .8s 1.4s;animation:flow 1.2s linear infinite}
+.plot.in .belt{opacity:.85}
+.plot .hd{fill:#0b1738;stroke:#5ee7ff;stroke-width:1.5;filter:drop-shadow(0 0 5px rgba(94,231,255,.7))}
+.plot .beam{fill:#a5ecff;transform-box:fill-box;transform-origin:center;animation:pl 1.1s ease-in-out infinite}
+.plot .gan{animation:gy 6.5s ease-in-out infinite alternate}
+.plot .head{animation:hx 4.1s ease-in-out infinite alternate}
+.plot .tkr{animation:rot2 2.2s linear infinite;transform-box:fill-box;transform-origin:center}
+.plot text{font:600 11px Inter,sans-serif;fill:#9cc9ff;text-anchor:middle}
+.plot *{animation-play-state:paused}.plot.in *{animation-play-state:running}
+@keyframes flow{to{stroke-dashoffset:-12}}@keyframes pl{50%{transform:scale(1.8);opacity:.5}}
+@keyframes gy{to{transform:translateY(120px)}}@keyframes hx{from{transform:translateX(-170px)}to{transform:translateX(170px)}}@keyframes rot2{to{transform:rotate(360deg)}}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;margin-top:1.2rem}
+.gc2{border:1px solid var(--line);border-radius:24px;padding:1.7rem;background:var(--card);transition:border-color .4s,transform .4s var(--ease)}
+.gc2:hover{border-color:rgba(94,231,255,.5);transform:translateY(-5px)}
+.gc2 h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:1.6rem;margin-bottom:.5rem}
+.gc2 p,.gc2 li{color:#b7c9e8;font-size:.94rem}.gc2 ol{padding-left:1.2rem}
+
+/* footer */
+footer{margin-top:9rem;padding:3rem var(--pad) 2rem;border-top:1px solid var(--line);overflow:hidden}
+footer .big{font-family:var(--disp);text-transform:uppercase;font-size:9.3vw;line-height:.95;color:transparent;-webkit-text-stroke:1.5px rgba(156,201,255,.55);white-space:nowrap;transition:color .6s}
+footer .big:hover{color:rgba(59,130,246,.3)}
+footer .f2{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--mut);font-size:.86rem;margin-top:1.4rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none;filter:none;transition:none}.mk>span{transform:none;transition:none}
+  .hero h1 .ln>span{transform:none;transition:none}.portal,.marq .tk,.avb::after,.plot *,.logo i{animation:none}.portal{opacity:1;transform:none}.wd{opacity:1}
+  .bt i{width:var(--w);transition:none}.plot .dr{stroke-dashoffset:0;transition:none}.plot .belt{opacity:.85}#loader{display:none}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="loader" aria-hidden="true">
+  <div class="in"><div class="big" id="ldn">000</div>
+  <div class="row"><span>Meet Bhanushali</span><span>Engineering Portfolio</span></div></div>
+  <div class="fill" id="ldf"></div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<canvas id="dust"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
+<div id="prog"></div>
+
+<nav class="nav" id="nav">
+  <a href="#home" class="logo"><i></i><span>MEET BHANUSHALI</span></a>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#projects">Projects</a><a href="#case-study">Case Study</a><a href="#resume">Resume</a><a href="#next">Next Build</a>
+  </div>
+  <a class="navcta" href="resume.pdf" target="_blank">Resume PDF</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="eyebrow">Engineering Portfolio &bull; Pleasanton, CA &bull; FTC 14259 &bull; AVBotz</div>
+  <h1 class="disp" aria-label="Meet Bhanushali">
+    <span class="ln" aria-hidden="true"><span class="l1">Meet</span></span>
+    <span class="ln" aria-hidden="true"><span class="l2">Bhanushali</span></span>
+  </h1>
+  <div class="hfoot">
+    <p>Hi, I'm Meet. I moved to the US from Singapore in 2022 after living there for ten years. I love CAD, making things, and 3D printing. I designed this claw in Onshape and printed it myself: it opens on green, closes on red, and can pick up everyday things like my retainer case.</p>
+    <div class="row">
+      <a href="#projects" class="btn p mag">View projects &darr;</a>
+      <button class="btn g mag" data-open="3">See the claw</button>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-label="Tools and skills"><div class="tk" id="mq1"></div></div>
+
+<section class="mani" id="about">
+  <p class="split">Turning sketches in <em>Onshape</em> into real, working <em>hardware</em>. Gears, grippers, robots, and a mini-sub frame.</p>
+  <p class="sub rv">This portfolio showcases my Semester 1 builds, competitive robotics work with FTC Team 14259 Turbo V8, projects from Introduction to Engineering Design, and mechanical work for AVBotz.</p>
+</section>
+
+<div class="stats" id="stats">
+  <div class="stat rv"><div class="n" data-t="1" data-s="st">0</div><div class="t">Place &mdash; VEX Tractor Pull</div></div>
+  <div class="stat rv" style="--d:.1s"><div class="n" data-t="25" data-s=":1">0</div><div class="t">Compound gear ratio</div></div>
+  <div class="stat rv" style="--d:.2s"><div class="n" data-t="2000" data-s="+">0</div><div class="t">FTC team volunteer hours</div></div>
+  <div class="stat rv" style="--d:.3s"><div class="n" data-t="9" data-s="">0</div><div class="t">Featured engineering builds</div></div>
+</div>
+
+<section class="hs" id="projects">
+  <div class="hs-pin">
+    <div class="hs-head">
+      <div><div class="tag">Projects</div><h2 class="disp">The <span class="o">builds</span></h2></div>
+      <p>Builds from Principles of Engineering, Introduction to Engineering Design, FTC Robotics Team 14259, AVBotz, and independent CAD work. <span class="hint">Scroll &rarr; &nbsp;Click a card to open it.</span></p>
+    </div>
+    <div class="hs-track" id="track"></div>
+    <div class="hs-bar"><i id="hsbar"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="case-study">
+  <div class="tag">Featured case study</div>
+  <h2 class="disp"><span class="mk"><span>High-torque</span></span><span class="mk"><span class="o" style="--d:.12s">tractor pull</span></span></h2>
+  <p class="lead rv">A dual-motor VEX metal platform engineered with a 25:1 compound gear reduction, locking gear system, high-traction treads, and removable ballast&mdash;winning 1st Place Overall in the school competition.</p>
+  <div class="cs">
+    <div class="cs-l">
+      <div class="gear rv"><svg id="gearsvg" viewBox="0 0 320 240" role="img" aria-label="A 12-tooth pinion driving a 60-tooth gear, a 5 to 1 stage. Two stages give 25 to 1."></svg><small>12T pinion into a 60T gear is one 5:1 stage; two stages make 25:1. Scroll to turn it.</small></div>
+      <div class="bars rv" id="bars">
+        <h3>Pull capacity by gear ratio</h3>
+        <div class="bar" style="--w:13%;--d:.2s"><div class="bl"><span>Direct drive (1:1)</span><b>2 kg, stalled</b></div><div class="bt"><i></i></div></div>
+        <div class="bar" style="--w:40%;--d:.45s"><div class="bl"><span>Single stage (5:1)</span><b>6 kg</b></div><div class="bt"><i></i></div></div>
+        <div class="bar top" style="--w:100%;--d:.7s"><div class="bl"><span>Compound (25:1)</span><b>15+ kg</b></div><div class="bt"><i></i></div></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="st rv"><div class="k">01</div><h3>Challenge &amp; role</h3><p><strong>Goal:</strong> Design and build a heavy-duty VEX tractor capable of pulling maximum weighted sled resistance across a fixed track without stalling or slipping. My role focused on mechanical drivetrain assembly, troubleshooting gear alignment, and integrating the removable weight platform.</p><p style="margin-top:.6rem"><strong>Team:</strong> Meet Bhanushali, Dakshesh Senthilraja, Joe Benjamin Manojkumar, and Conor Ponzanelli</p></div>
+      <div class="st rv"><div class="k">02</div><h3>Engineering concepts</h3><p>We applied compound gear reduction and torque-versus-speed tradeoffs. Pairing 12-tooth (12T) pinions with 60-tooth (60T) spur gears across two stages created a <strong>25:1 overall gear ratio</strong>&mdash;trading a 96% speed drop for a theoretical 25&times; torque multiplier powered by two synchronized VEX Smart Motors.</p></div>
+      <div class="st rv"><div class="k">03</div><h3>Evidence &amp; troubleshooting</h3><ul><li><strong>Unidirectional gear skipping:</strong> Locked drive direction to forward-only torque transfer.</li><li><strong>Motor opposition:</strong> Reversed secondary motor polarity in code so both motors pulled together.</li><li><strong>Axle flex under load:</strong> Added dual bearing flats across parallel steel C-channels to stop shafts from bending.</li></ul></div>
+      <div class="st rv"><div class="k">04</div><h3>Skills built</h3><p>Compound gear-train design, dual-motor synchronization, rigid metal C-channel framing, empirical RPM-to-pull testing, and iterative hardware troubleshooting under competition constraints.</p></div>
+      <div class="st rv"><div class="k">05</div><h3>Impact &amp; next time</h3><p>Our locking gear system, grippy treads, and removable ballast hat helped us win 1st Place in Tug of War and climb a <strong>47&deg; incline</strong> in the Hill Climb. Next time, I would integrate a worm gear stage for a non-reversing transmission and add automatic motor stall detection to prevent thermal overload.</p></div>
+      <div class="tbl rv"><table><thead><tr><th>Gear configuration</th><th>Wheel speed</th><th>Est. speed</th><th>Pull capacity</th></tr></thead><tbody>
+        <tr><td>Direct Drive (1:1)</td><td>100 RPM</td><td>Fast</td><td>Stalled at 2 kg</td></tr>
+        <tr><td>Single Stage (5:1)</td><td>20 RPM</td><td>Medium</td><td>Pulled 6 kg</td></tr>
+        <tr><td><strong>Compound (25:1)</strong></td><td><strong>4 RPM</strong></td><td><strong>Slow &amp; controlled</strong></td><td><strong>15+ kg (3 full tables pulled in finals)</strong></td></tr></tbody></table></div>
+    </div>
+  </div>
+  <div class="vids">
+    <figure class="rv"><video controls playsinline preload="metadata"><source src="tractorwin.mp4" type="video/mp4"></video><figcaption>Fig. 02 &mdash; VEX Tractor Tug of War finals: pulling the opposing robot past the blue tape line under full ballast load.</figcaption></figure>
+    <figure class="rv" style="--d:.1s"><video controls playsinline preload="metadata"><source src="tractor.mp4" type="video/mp4"></video><figcaption>Fig. 03 &mdash; Bench test of the dual-motor 25:1 compound gear train and limit switch inside the parallel steel C-channels.</figcaption></figure>
+  </div>
+  <div class="row rv" style="margin-top:1.6rem"><a href="vex-tractor-pull.pdf" target="_blank" class="btn g mag">Open full project report (PDF)</a></div>
+</section>
+
+<section class="sec" id="resume">
+  <div class="tag">Resume</div>
+  <h2 class="disp"><span class="mk"><span>Education,</span></span><span class="mk"><span class="o" style="--d:.12s">skills &amp; experience</span></span></h2>
+  <p class="lead rv">A readable overview of my Principles of Engineering skills and robotics background. For a printable copy, download the PDF below.</p>
+  <div class="row rv" style="margin-top:1.4rem"><a href="resume.pdf" target="_blank" class="btn p mag">Download printable resume (PDF)</a></div>
+  <div class="rs">
+    <div class="rc rv">
+      <h3>Education &amp; pathway</h3>
+      <ul><li><strong>Amador Valley High School</strong> &mdash; Pleasanton, CA</li><li><strong>Project Lead The Way (PLTW):</strong> Principles of Engineering (POE) &amp; Introduction to Engineering Design (IED)</li></ul>
+      <h3>Key experience</h3>
+      <ul>
+        <li><strong>FTC Team 14259 Turbo V8</strong> &mdash; Hardware &amp; CAD contributor; community outreach &amp; mentoring</li>
+        <li><strong>AVBotz</strong> &mdash; Member for 2026&ndash;27 (mechanical entrance assignment: 5-thruster mini-sub frame)</li>
+        <li><strong>VEX Tractor Pull Champion</strong> &mdash; 1st Place Overall (dual-motor compound gear-train drivetrain)</li>
+        <li><strong>Clorox Engineering Challenge</strong> &mdash; Team prototype for adjustable off-center beaker mixing</li>
+      </ul>
+    </div>
+    <div class="rc rv" style="--d:.1s">
+      <h3>Technical &amp; engineering skills</h3>
+      <ul>
+        <li><strong>Computer-Aided Design (CAD):</strong> Onshape, Autodesk Fusion (modeling, assemblies, mates, drawings, STEP export)</li>
+        <li><strong>Fabrication:</strong> 3D printing (Bambu slicer, PLA, gyroid infill, tolerancing), VEX robotics building</li>
+        <li><strong>Engineering analysis:</strong> Gear ratios, torque vs. speed tradeoffs, friction torque, weighted decision matrices</li>
+        <li><strong>Documentation:</strong> Disassembly charts, exploded drawings, engineering design process logs, technical posters</li>
+        <li><strong>Collaboration:</strong> Cross-team CAD sharing, peer design reviews, STEM workshop instruction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="goals">
+  <div id="next"></div>
+  <div class="tag">Next build</div>
+  <h2 class="disp"><span class="mk"><span>Next up:</span></span><span class="mk"><span class="o" style="--d:.12s">a CoreXY pen plotter</span></span></h2>
+  <p class="lead rv">My next build is a desktop plotter that writes and draws on A4 paper, moved by a CoreXY belt system.</p>
+  <figure class="plot rv" id="plot">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Concept sketch of a CoreXY motion system: two fixed motors and one belt loop move a gantry and pen in X and Y.">
+      <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(120,170,255,.1)"/></pattern></defs>
+      <rect width="640" height="300" fill="url(#g)"/>
+      <path class="dr" pathLength="1" d="M40 22H600V276H40Z"/>
+      <path class="dr" pathLength="1" d="M100 80V252"/><path class="dr" pathLength="1" d="M540 80V252"/>
+      <path class="belt" d="M100 62V252H540V62Z"/>
+      <rect class="mt" x="82" y="44" width="36" height="36" rx="4"/><rect class="mt" x="522" y="44" width="36" height="36" rx="4"/>
+      <circle class="hub" cx="100" cy="62" r="11"/><circle class="hub" cx="540" cy="62" r="11"/>
+      <g class="tkr"><line x1="100" y1="62" x2="100" y2="53" stroke="#9cc9ff" stroke-width="1.4"/></g>
+      <circle class="mt" cx="100" cy="252" r="7"/><circle class="mt" cx="540" cy="252" r="7"/>
+      <g class="gan"><rect class="mt" x="92" y="95" width="456" height="14" rx="3"/><rect class="mt" x="90" y="90" width="20" height="24" rx="3"/><rect class="mt" x="530" y="90" width="20" height="24" rx="3"/>
+        <g class="head"><circle class="hd" cx="320" cy="102" r="10"/><circle class="beam" cx="320" cy="102" r="3.5"/><text x="320" y="80">Pen</text></g></g>
+      <text x="100" y="38">Motor A</text><text x="540" y="38">Motor B</text><text x="320" y="268">Belt loop</text>
+    </svg>
+    <figcaption>Concept sketch of the CoreXY motion system I am building: two fixed motors and one belt loop move the pen in X and Y.</figcaption>
+  </figure>
+  <div class="gg">
+    <div class="gc2 rv"><h3>The plan</h3><p>A small CoreXY pen plotter for A4 paper, with an ESP32 controller and a servo that lifts the pen.</p></div>
+    <div class="gc2 rv" style="--d:.1s"><h3>Build steps</h3><ol><li>Model the frame, motor mounts, and pen carriage in Onshape.</li><li>Laser cut the base and 3D print the mounts and carriage.</li><li>Assemble the rails, belts, and motors, then tension the belts and square the frame.</li><li>Wire an ESP32 controller and the pen-lift servo.</li><li>Calibrate, plot test drawings, and log what I learn.</li></ol></div>
+    <div class="gc2 rv" style="--d:.2s"><h3>Fields &amp; careers</h3><p>I want to pursue robotics or aerospace engineering, along the lines of mechanical engineering&mdash;focusing on Computer-Aided Design (CAD), hands-on prototyping, and building real-world hardware.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="big" aria-hidden="true">Meet Bhanushali</div>
+  <div class="f2"><span>&copy; 2026 Meet Bhanushali &mdash; Engineering Portfolio.</span><a href="#home">Back to top &uarr;</a></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
+  <div class="bk" id="mbk"></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* project data */
+const P=[
+{m:'models/turbo-v8.step',t:'FTC 14259 Turbo V8 Robotics',ct:1,imgs:[['port.png','FTC 14259 Turbo V8 hardware poster covering intake iterations, deposit, and slide extensions','Fig. 04 — FTC 14259 Turbo V8 hardware poster: intake iterations, deposit, and extensions.'],['port1.png','FTC 14259 Turbo V8 hardware poster covering the intake, shooter, turret, hood, and latch','Fig. 04 — FTC 14259 Turbo V8 hardware poster: shooter, turret, hood, and latch.']],
+ d:'Community robotics team in Pleasanton, CA (17 students). Our hardware features a dual-dropdown intake, rack-and-pinion adjustable hood, cross-roller bearing turret, and Kalman filter localization that reduced positional error from ±15 in to ±1 in. We also completed 2,000+ volunteer hours across 11 countries.',
+ s:['Onshape CAD','Rapid Prototyping','STEM Outreach'],l:['ftc-turbo-v8-portfolio.pdf','View Engineering Portfolio (PDF)']},
+{m:'models/clorox-challenge.step',t:'Clorox Adjustable Beaker Holder',imgs:[['clorox-holder.jpg','Assembled Clorox beaker holder tray with nested guide rings','Fig. 05 — Segmented 3D-printed tray with nested guide rings for three vessel sizes.']],
+ d:'Designed for high-speed off-center mixing across small (16 cm), medium (22 cm), and large (30 cm) vessels. Using a weighted decision matrix, nested spring rings scored highest (122/160) by allowing each bucket to automatically select its guide ring with ~10 mm of planned travel.',
+ s:['Decision Matrix','Friction Torque','3D Printing'],l:['Adjustable_Beaker_Holder_Clorox.pptx.pdf','View Challenge Slides (PDF)']},
+{m:'models/minisub.step',t:'AVBotz 5-Thruster Mini-Sub Frame',imgs:[['minisub.png','Onshape model of a 5-thruster mini-submarine frame','Fig. 06 — 5-thruster mini-submarine frame modeled around a centered vertical thruster.'],['minisub%20assemblie.png','Assembled mini-submarine frame with thrusters and acrylic electronics bay','Fig. 06 — Assembled frame with thrusters and the acrylic electronics bay.'],['minisub%20drawing.png','Dimensioned CAD drawing of the mini-submarine frame','Fig. 06 — Dimensioned drawing of the frame (top, side, and isometric views).']],
+ d:'Mechanical entrance assignment for AVBotz (2026–27), modeled in Onshape. I designed the frame around a centered vertical thruster, pocketed the body to minimize weight without sacrificing structural integrity, and added chamfers and fillets for easier machining along with a removable top electronics mount.',
+ s:['Onshape CAD','Tolerancing','DFM'],l:['avbotz-entrance-test.pdf','View Entrance Assignment (PDF)']},
+{m:'models/claw.step',t:'3D-Printed Servo Robotic Claw',imgs:[['claw.png','Onshape CAD assembly of a servo-driven robotic claw','Fig. 07 — Onshape Computer-Aided Design model of the servo-actuated robotic claw.']],
+ d:'A personal project combining my hobbies of CAD, making, and 3D printing. Modeled in Onshape with geared jaws and a servo mount, then 3D printed and wired to a breadboard—it opens on green and closes on red to pick up everyday items like my retainer case.',
+ s:['Onshape CAD','3D Printing','Servo Control']},
+{t:'Mechanical Pencil Reverse Engineering',imgs:[['pencil-drawing.jpg','Exploded assembly drawing of the reverse-engineered mechanical pencil','Fig. 08 — Dimensioned assembly drawing of the reverse-engineered pencil.']],
+ d:'An Introduction to Engineering Design team project covering visual, functional, and structural analysis. I disassembled and measured the steel spring and body, modeled the spring and assembly mates in CAD, and produced a dimensioned final assembly drawing.',
+ s:['Reverse Engineering','CAD Mates','Technical Drawing'],l:['2.2.8%20Reverse%20Engineering.pdf','View Full Report (PDF)']},
+{m:'models/underdesk-laptopstand.step',t:'Genius Hour: Subdesk Laptop Stand',imgs:[['subdesk-brackets.jpg','Three black 3D-printed under-desk laptop mounting brackets','Fig. 09 — 3D-printed PLA under-desk mounts printed with 15% gyroid infill.'],['subdesk-cad.jpg','Onshape model of the under-desk mounting bracket','Fig. 09 — Onshape model of the under-desk mounting bracket.']],
+ d:'Designed in Introduction to Engineering Design to clear desk space for monitor setups. Modeled in Onshape, exported as a STEP file for Fusion drawings, and 3D printed in black PLA (~207 g, 6h 47m print) to mount beneath a desk and hold 13–16 in laptops securely.',
+ s:['Onshape & Fusion','Bambu Slicer','Product Design'],l:['Genius%20Hour%20-%20Subdesk%20Laptop%20Stand.pdf','View Project Slides (PDF)']},
+{m:'models/laptopstand.step',t:'Vented Honeycomb Laptop Stand',imgs:[['laptopstand%20top.jpeg','Top-down view of a green 3D-printed vented laptop stand with honeycomb holes','Fig. 10 — Green 3D-printed laptop riser featuring honeycomb vents for airflow.'],['laptop%20stand.png','Onshape model of the vented honeycomb laptop stand','Fig. 10 — Onshape model of the vented honeycomb stand.'],['laptopstand.jpeg','Side view of the green stand lifting a laptop','Fig. 10 — Side profile: the printed rail raising the laptop.']],
+ d:'A lightweight ergonomic laptop riser modeled in Onshape with hexagonal ventilation cutouts to improve airflow while elevating the laptop angle for more comfortable typing and screen viewing.',
+ s:['Onshape CAD','Patterning','3D Printing']},
+{t:'Atmospheric Circulation Research (1979–2025)',ct:1,imgs:[['port2.png','Research poster on Observed Multidecadal Changes in Large-Scale Atmospheric Circulation','Fig. 11 — Research poster analyzing ERA5 atmospheric circulation trends (1979–2025).']],
+ d:'Quantitative climate analysis using ERA5 reanalysis data to examine Hadley, Ferrel, and Polar cell boundaries, Arctic winter polar vortex variability, and ENSO dynamics using Principal Component Analysis and nonlinear autoencoder latent-space reconstruction.',
+ s:['Data Analysis','Scientific Poster','Statistics']},
+{m:'models/workingcannon.step',t:'Wheeled Launcher CAD Assembly',imgs:[['boom%20boom2.png','Onshape 3D CAD model of a wheeled launcher assembly','Fig. 12 — Onshape Computer-Aided Design model of a wheeled cannon/launcher.']],
+ d:'An independent Onshape modeling exercise featuring a cylindrical barrel housing, slotted internal mechanism, and spoked radial wheels centered around multi-plane construction geometry.',
+ s:['Onshape CAD','Multi-Part Modeling']}
+];
+const pad2=n=>String(n).padStart(2,'0');
+$('#track').innerHTML=P.map((p,i)=>`<button class="pc" data-open="${i}" aria-label="Open ${esc(p.t)}"><div class="im"><span class="no">${pad2(i+1)}</span><img class="${p.ct?'ct':''}" src="${p.imgs[0][0]}" alt="${esc(p.imgs[0][1])}" ${i>2?'loading="lazy"':''}></div><div class="ct2"><h3>${esc(p.t)}</h3><div class="pl">${(p.badge?[p.badge]:[]).concat(p.s.slice(0,3)).map((x,k)=>`<span class="pill ${k||!p.badge?'q':''}">${esc(x)}</span>`).join('')}</div></div></button>`).join('');
+
+/* marquee */
+const words=['Onshape CAD','Autodesk Fusion','3D Printing','AVBotz','VEX Robotics','FTC 14259','Compound Gear Trains','CoreXY Motion','Precision Tolerancing','Decision Matrices'];
+$('#mq1').innerHTML=(words.map((w,i)=>`<span class="${i%2?'o':''}">${w}</span>`).join('')).repeat(2);
+
+/* loader */
+(function(){
+  const n=$('#ldn'),f=$('#ldf'),dur=RM?100:1500,t0=performance.now();
+  function t(now){const p=clamp((now-t0)/dur);n.textContent=String(Math.round(p*100)).padStart(3,'0');f.style.transform=`scaleX(${p})`;
+    if(p<1)requestAnimationFrame(t);else{document.body.classList.remove('loading');document.body.classList.add('ready');setTimeout(()=>{const l=$('#loader');l&&l.remove()},1500);setTimeout(()=>document.body.classList.add('settled'),2400);}}
+  requestAnimationFrame(t);
+})();
+
+/* split words */
+function splitWords(el){const out=[];(function walk(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.appendChild(document.createTextNode(w));return;}const s=document.createElement('span');s.className='wd';s.textContent=w;f.appendChild(s);out.push(s);});c.replaceWith(f);}
+  else if(c.nodeType===1)walk(c);});})(el);return out;}
+const splits=RM?[]:$$('.split,.lead').map(el=>({el,w:splitWords(el)}));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.mk,.bars,.plot').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,T=+el.dataset.t,S=el.dataset.s||'',t0=performance.now(),D=RM?1:1600;
+  (function up(now){const p=clamp((now-t0)/D),v=Math.round((1-Math.pow(1-p,4))*T);el.textContent=v.toLocaleString()+S;if(p<1)requestAnimationFrame(up);})(t0);cio.unobserve(el);}),{threshold:.6});
+$$('.stat .n').forEach(el=>cio.observe(el));
+
+/* gears */
+function gear(N,r){const R=r+2,ri=r-2.5,s=6.2832/N;let d='';for(let i=0;i<N;i++){[[ri,-.28],[R,-.16],[R,.16],[ri,.28]].forEach(([q,o],j)=>{const t=i*s+o*s;d+=(i+j?'L':'M')+(q*Math.cos(t)).toFixed(2)+' '+(q*Math.sin(t)).toFixed(2);});}return d+'Z';}
+const gs=$('#gearsvg');
+gs.innerHTML=`<g transform="translate(110 125)"><g id="gA"><path class="gp" d="${gear(60,60)}"/><circle r="10" class="hub"/>${[0,1,2,3,4].map(i=>{const t=i*1.2566;return `<circle cx="${(36*Math.cos(t)).toFixed(1)}" cy="${(36*Math.sin(t)).toFixed(1)}" r="7" class="hub"/>`}).join('')}<line y2="-50" class="mk2"/></g></g>
+<g transform="translate(182 125)"><g id="gB"><path class="gp alt" d="${gear(12,12)}"/><circle r="2.4" class="hub"/><line y2="-9" class="mk2"/></g></g>
+<text x="110" y="132" style="display:none"></text><text x="182" y="98">12T</text><text x="60" y="38">60T</text><text class="gc" x="258" y="60">5:1</text><text x="258" y="78">per stage</text><text class="gc" x="258" y="215">x2 = 25:1</text>`;
+const gA=$('#gA'),gB=$('#gB');
+
+/* plotter etc */
+/* scroll loop */
+const nav=$('#nav'),prog=$('#prog'),root=document.documentElement,h1l=$$('.hero h1 .ln>span'),secs=$$('main,section[id],header[id]'),links=$$('#links a');
+const hs=$('#hs')||$('.hs'),tr=$('#track'),bar=$('#hsbar'),cards=$$('.pc');
+let max=0,cur=0,tgt=0,lastY=scrollY,ticking=false;
+function measure(){if(innerWidth<=800){hs.style.height='';max=0;tr.style.transform='';return;}max=Math.max(0,tr.scrollWidth-innerWidth);hs.style.height=(max+innerHeight)+'px';}
+function onScroll(){
+  const y=scrollY,vh=innerHeight;
+  prog.style.transform=`scaleX(${clamp(y/(root.scrollHeight-vh))})`;
+  nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>vh*.6&&y>lastY+2);if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+  const hp=clamp(y/(vh*.9));root.style.setProperty('--hp',hp.toFixed(3));
+  if(!RM){h1l[0]&&h1l[0].style.setProperty('--sx',(-hp*14).toFixed(2)+'vw');h1l[1]&&h1l[1].style.setProperty('--sx',(hp*14).toFixed(2)+'vw');}
+  splits.forEach(s=>{const top=s.el.getBoundingClientRect().top;const pr=clamp((vh*.9-top)/(vh*.5));const n=Math.round(pr*s.w.length);s.w.forEach((w,i)=>w.classList.toggle('on',i<n));});
+  if(max)tgt=clamp((y-hs.offsetTop)/(hs.offsetHeight-vh))*max;
+  const gr=gs.getBoundingClientRect();if(gr.bottom>0&&gr.top<vh){const a=y*.5;gA.style.transform=`rotate(${(-a*.2).toFixed(2)}deg)`;gB.style.transform=`rotate(${(a).toFixed(2)*1+15}deg)`;}
+  let c='home';secs.forEach(s=>{if(s.id&&s.getBoundingClientRect().top<vh*.4)c=s.id;});if(c==='about')c='home';if(c==='goals')c='next';
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c));
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+addEventListener('resize',()=>{measure();onScroll();});
+addEventListener('load',()=>{measure();onScroll();});
+measure();onScroll();
+document.fonts&&document.fonts.ready.then(()=>{measure();onScroll();});
+(function loop(){
+  cur+=(tgt-cur)*(RM?1:.1);if(Math.abs(tgt-cur)<.1)cur=tgt;
+  if(max){tr.style.transform=`translate3d(${(-cur).toFixed(1)}px,0,0)`;bar.style.transform=`scaleX(${(cur/max).toFixed(4)})`;
+    if(!RM)cards.forEach(c=>{const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)return;const im=$('img',c);im&&(im.style.transform=`translate3d(${((r.left+r.width/2-innerWidth/2)*-.07).toFixed(1)}px,0,0)`);});}
+  requestAnimationFrame(loop);
+})();
+
+/* dust canvas */
+(function(){const c=$('#dust'),x=c.getContext('2d');let W,H,st=[],sy=scrollY,last=sy,v=0;
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;st=Array.from({length:Math.min(150,Math.floor(W*H/11000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,d:Math.random()*.8+.2,a:Math.random()*.5+.2,c:Math.random()<.25?'94,231,255':'170,205,255'}));}
+  addEventListener('resize',rs);addEventListener('scroll',()=>{sy=scrollY},{passive:true});rs();
+  (function f(){v+=((sy-last)-v)*.15;last=sy;x.clearRect(0,0,W,H);for(const s of st){const y=((s.y-sy*s.d*.3)%H+H)%H,len=RM?0:clamp(v*s.d*1.2,-70,70);x.strokeStyle=x.fillStyle=`rgba(${s.c},${s.a})`;
+    if(Math.abs(len)<1.5){x.beginPath();x.arc(s.x,y,s.r,0,6.283);x.fill();}else{x.lineWidth=s.r;x.lineCap='round';x.beginPath();x.moveTo(s.x,y);x.lineTo(s.x,y+len);x.stroke();}}
+    requestAnimationFrame(f);})();
+})();
+
+/* cursor + magnetic */
+(function(){const cu=$('#cur');if(!cu||matchMedia('(hover:none)').matches)return;let mx=0,my=0,cx=0,cy=0;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function f(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f);})();
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.pc,a,button,video,.stat');
+    cu.classList.toggle('big',!!(t&&t.classList.contains('pc')));cu.classList.toggle('sm',!!(t&&!t.classList.contains('pc')));cu.textContent=(t&&t.classList.contains('pc'))?'Open':'';});
+  $$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});b.addEventListener('mouseleave',()=>{b.style.transform='';});});
+})();
+
+/* modal */
+(function(){
+  const m=$('#modal'),sh=$('#sheet');let ci=0,ii=0,last=null;
+
+  /* 3D viewer */
+  const OCC='https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/';
+  let LIB=null,worker=null,V=null;const cache={};
+  async function libs(){if(LIB)return LIB;const [T,O,R]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/environments/RoomEnvironment.js')]);LIB={T,OrbitControls:O.OrbitControls,RoomEnvironment:R.RoomEnvironment};return LIB;}
+  function parseStep(buf){return new Promise((res,rej)=>{
+    if(!worker){const src=`importScripts('${OCC}occt-import-js.js');let oc;self.onmessage=async e=>{try{oc=oc||await occtimportjs({locateFile:n=>'${OCC}'+n});const r=oc.ReadStepFile(new Uint8Array(e.data),null);self.postMessage(r);}catch(err){self.postMessage({success:false,error:String(err)});}}`;
+      worker=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));}
+    worker.onmessage=e=>e.data&&e.data.success?res(e.data):rej(new Error('parse'));worker.onerror=()=>rej(new Error('worker'));
+    worker.postMessage(buf,[buf]);});}
+  function destroy3D(){if(!V)return;V.dead=true;cancelAnimationFrame(V.raf);V.ro&&V.ro.disconnect();try{V.renderer.dispose();V.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});}catch(e){}V=null;}
+  async function start3D(p){
+    const box=$('#m3d');box.innerHTML='<div class="st3"><div><i></i><span id="s3">Loading viewer…</span></div></div>';const st=t=>{const s=$('#s3');s&&(s.textContent=t)};
+    destroy3D();const my=V={dead:false};
+    try{
+      const L=await libs();if(my.dead)return;const T=L.T;
+      if(!cache[p.m]){st('Downloading model…');const r=await fetch(p.m);if(!r.ok)throw new Error('missing');const buf=await r.arrayBuffer();if(my.dead)return;st('Building 3D geometry… (large models can take a moment)');cache[p.m]=await parseStep(buf);}
+      if(my.dead)return;const res=cache[p.m];
+      const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+      const scene=new T.Scene();const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(new L.RoomEnvironment(),.04).texture;
+      const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(3,5,4);scene.add(key);
+      const group=new T.Group();
+      res.meshes.forEach(m=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(m.attributes.position.array,3));
+        if(m.attributes.normal)g.setAttribute('normal',new T.Float32BufferAttribute(m.attributes.normal.array,3));
+        g.setIndex(new T.BufferAttribute(new Uint32Array(m.index.array),1));if(!m.attributes.normal)g.computeVertexNormals();
+        const c=m.color?new T.Color(m.color[0],m.color[1],m.color[2]):new T.Color(0x86b4ff);
+        group.add(new T.Mesh(g,new T.MeshStandardMaterial({color:c,metalness:.2,roughness:.45,side:T.DoubleSide})));});
+      group.rotation.x=-Math.PI/2;scene.add(group);
+      const bb=new T.Box3().setFromObject(group),ctr=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3()),md=Math.max(sz.x,sz.y,sz.z)||1;
+      group.position.sub(ctr);
+      const camera=new T.PerspectiveCamera(38,1,md/200,md*50);const d=md*1.9;const home=new T.Vector3(d*.8,d*.55,d*.9);camera.position.copy(home);
+      const controls=new L.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=1.2;controls.addEventListener('start',()=>{controls.autoRotate=false;});
+      box.innerHTML='';box.appendChild(renderer.domElement);
+      box.insertAdjacentHTML('beforeend','<div class="tools"><button id="t-rot">Auto-rotate</button><button id="t-home">Reset view</button></div>');
+      $('#t-rot').onclick=()=>{controls.autoRotate=!controls.autoRotate;};$('#t-home').onclick=()=>{camera.position.copy(home);controls.target.set(0,0,0);controls.update();};
+      const size=()=>{const w=box.clientWidth,hh=box.clientHeight;if(!w||!hh)return;renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.updateProjectionMatrix();};
+      size();const ro=new ResizeObserver(size);ro.observe(box);Object.assign(my,{renderer,scene,ro});
+      (function loop(){if(my.dead)return;my.raf=requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+      $('#mcap').textContent='Drag to rotate \u00b7 scroll or pinch to zoom \u00b7 right-drag to pan';
+    }catch(err){if(my.dead)return;box.innerHTML='<div class="st3"><div>'+(err.message==='missing'?'This 3D model file isn\u2019t on the site yet.':'The 3D viewer couldn\u2019t load this model. It needs an internet connection and a web host (not a double-clicked file).')+'</div></div>';}
+  }
+
+  function render(){destroy3D();const p=P[ci];
+    sh.innerHTML=`<button class="m-x" aria-label="Close">&times;</button>
+    <div class="m-stage" id="mstage"><div class="m-mode" id="mmode" hidden><button class="on" data-md="0">Photos</button><button data-md="1">3D model</button></div><div class="m-img"><div class="m-3d" id="m3d"></div>${p.imgs.map((im,k)=>`<img src="${im[0]}" alt="${esc(im[1])}" class="${k?'':'on'}">`).join('')}${p.imgs.length>1?'<button class="m-nav pv" aria-label="Previous image">&lsaquo;</button><button class="m-nav nx" aria-label="Next image">&rsaquo;</button>':''}</div>
+    ${p.imgs.length>1?`<div class="m-th">${p.imgs.map((im,k)=>`<button class="${k?'':'on'}" aria-label="Show image ${k+1}"><img src="${im[0]}" alt=""></button>`).join('')}</div>`:''}
+    <div class="m-cap" id="mcap">${esc(p.imgs[0][2])}</div></div>
+    <div class="m-body"><div class="no">${pad2(ci+1)} / ${pad2(P.length)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
+    <div class="pl">${(p.badge?[p.badge]:[]).concat(p.s).map((x,k)=>`<span class="pill ${(!p.badge||k)?'q':''}">${esc(x)}</span>`).join('')}</div>
+    <div class="row" style="margin-top:auto">${p.l?`<a class="btn p" href="${p.l[0]}" target="_blank">${esc(p.l[1])} &rarr;</a>`:''}<a class="btn g" href="${p.imgs[0][0]}" id="mfull" target="_blank">Open image</a></div>
+    <div class="row"><button class="btn g" id="mp">&larr; Previous project</button><button class="btn g" id="mn">Next project &rarr;</button></div></div>`;
+    ii=0;$('.m-x',sh).onclick=close;
+    if(p.m){const my=ci;fetch(p.m,{method:'HEAD'}).then(r=>{if(!r.ok||my!==ci)return;const md=$('#mmode');if(!md)return;md.hidden=false;
+      $$('button',md).forEach(b=>b.onclick=()=>{const on=b.dataset.md==='1';$$('button',md).forEach(x=>x.classList.toggle('on',x===b));$('#mstage').classList.toggle('is3d',on);$('#m3d').classList.toggle('on',on);if(on)start3D(p);else{destroy3D();$('#mcap').textContent=p.imgs[ii][2];}});}).catch(()=>{});}
+    const ims=$$('.m-img img',sh),ths=$$('.m-th button',sh);
+    function go(n){ii=(n+ims.length)%ims.length;ims.forEach((e,k)=>e.classList.toggle('on',k===ii));ths.forEach((e,k)=>e.classList.toggle('on',k===ii));$('#mcap').textContent=p.imgs[ii][2];$('#mfull').href=p.imgs[ii][0];}
+    const pv=$('.pv',sh),nx=$('.nx',sh);pv&&(pv.onclick=()=>go(ii-1));nx&&(nx.onclick=()=>go(ii+1));ths.forEach((b,k)=>b.onclick=()=>go(k));
+    sh._go=go;
+    $('#mp').onclick=()=>{ci=(ci-1+P.length)%P.length;render();};$('#mn').onclick=()=>{ci=(ci+1)%P.length;render();};
+  }
+  function open(i){last=document.activeElement;ci=i;render();m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('lock');setTimeout(()=>$('.m-x',sh).focus(),50);}
+  function close(){destroy3D();m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('lock');last&&last.focus&&last.focus();}
+  $('#mbk').onclick=close;
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(+b.dataset.open);});
+  addEventListener('keydown',e=>{if(!m.classList.contains('open'))return;if(e.key==='Escape')close();if($('#mstage')&&$('#mstage').classList.contains('is3d'))return;if(e.key==='ArrowRight')sh._go&&sh._go(ii+1);if(e.key==='ArrowLeft')sh._go&&sh._go(ii-1);
+    if(e.key==='Tab'){const f=$$('button,a[href]',sh);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+})();
+})();
+</script>
+</body>
+</html>
